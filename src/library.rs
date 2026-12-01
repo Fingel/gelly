@@ -450,6 +450,27 @@ impl Library {
             .map(|s| s.user_data.play_count)
             .unwrap_or(0)
     }
+
+    pub fn total_play_count(&self) -> u64 {
+        self.songs
+            .borrow()
+            .iter()
+            .map(|s| s.user_data.play_count)
+            .sum()
+    }
+
+    pub fn total_runtime_ticks(&self) -> u64 {
+        self.songs.borrow().iter().map(|s| s.run_time_ticks).sum()
+    }
+
+    pub fn library_created(&self) -> Option<String> {
+        self.songs
+            .borrow()
+            .iter()
+            .filter_map(|s| s.date_created.as_deref())
+            .min()
+            .map(str::to_owned)
+    }
 }
 
 #[cfg(test)]

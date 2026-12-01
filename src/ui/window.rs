@@ -6,7 +6,7 @@ use crate::models::{AlbumModel, ArtistModel, PlaylistModel};
 use crate::ui::album_art_background::create_blur_paintable;
 use crate::ui::page_traits::{DetailPage, TopPage};
 use crate::ui::preferences::Preferences;
-use crate::ui::{about_dialog, shortcuts_dialog};
+use crate::ui::{about_dialog, library_stats_dialog, shortcuts_dialog};
 use crate::{application::Application, ui::widget_ext::WidgetApplicationExt};
 use adw::{prelude::*, subclass::prelude::ObjectSubclassIsExt};
 use glib::Object;
@@ -204,6 +204,13 @@ impl Window {
             }
         });
         dialog.present(Some(self))
+    }
+
+    fn show_library_info_dialog(&self) {
+        library_stats_dialog::show(
+            self.get_gtk_window().as_ref(),
+            &self.get_application().library(),
+        )
     }
 
     pub fn change_library(&self) {
@@ -713,6 +720,16 @@ mod imp {
                 ))
                 .build();
 
+            let action_library_info = ActionEntry::builder("library-stats")
+                .activate(glib::clone!(
+                    #[weak(rename_to=window)]
+                    self,
+                    move |_, _, _| {
+                        window.obj().show_library_info_dialog();
+                    }
+                ))
+                .build();
+
             let action_album_list = ActionEntry::builder("show-album-list")
                 .activate(glib::clone!(
                     #[weak(rename_to=window)]
@@ -765,6 +782,7 @@ mod imp {
                 action_shortcuts,
                 action_preferences,
                 action_change_library,
+                action_library_info,
                 action_album_list,
                 action_artist_list,
                 action_playlist_list,

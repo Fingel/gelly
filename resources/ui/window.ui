@@ -434,6 +434,10 @@
         <attribute name="action">win.about</attribute>
       </item>
       <item>
+        <attribute name="label" translatable="yes">Library Statistics</attribute>
+        <attribute name="action">win.library-stats</attribute>
+      </item>
+      <item>
         <attribute name="label" translatable="yes">Logout</attribute>
         <attribute name="action">win.logout</attribute>
       </item>

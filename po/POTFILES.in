@@ -4,6 +4,7 @@ src/backend.rs
 src/cache.rs
 src/cli.rs
 src/config.rs
+src/jellyfin/utils.rs
 src/library.rs
 src/library_utils.rs
 src/ui/about_dialog.rs
