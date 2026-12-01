@@ -30,6 +30,7 @@ pub fn show(parent: Option<&Window>, library: &Library) {
             tr("Artsts"),
             library.artists_from_library().len().to_string(),
         ),
+        (tr("Playlists"), library.playlist_count().to_string()),
         (tr("Runtime"), total_runtime),
         (tr("Total Play Count"), total_play_count.to_string()),
         (tr("Library Created"), library_created),
