@@ -71,6 +71,19 @@
     <color type="primary" scheme_preference="dark">#325a4a</color>
   </branding>
   <releases>
+    <release version="2.2.0" date="2026-12-06">
+      <description>
+        <ul>
+          <li>
+            Added a library statistics window. Access it via the main window
+            -> Library Statistics.
+          </li>
+          <li>
+            Minor bug fixes.
+          </li>
+        </ul>
+      </description>
+    </release>
     <release version="2.1.0" date="2026-11-15">
       <description>
         <ul>
