@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 15:42-0800\n"
+"POT-Creation-Date: 2026-12-06 12:43-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,6 +51,13 @@ msgstr ""
 #: src/audio/error.rs:28
 msgid "Failed to seek"
 msgstr ""
+
+#: src/jellyfin/utils.rs:18
+#, rust-format
+msgid "{days} day, {time}"
+msgid_plural "{days} days, {time}"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/library_utils.rs:47
 msgid "Must be online to fetch similar music."
@@ -115,6 +122,55 @@ msgstr ""
 msgid "Failed to add artist to playlist"
 msgstr ""
 
+#: src/ui/dialog_common.rs:7
+msgid "Yes"
+msgstr ""
+
+#: src/ui/dialog_common.rs:8
+msgid "No"
+msgstr ""
+
+#: src/ui/dialog_common.rs:9 src/ui/library_stats_dialog.rs:21
+#: src/ui/preferences.rs:134 src/ui/preferences.rs:140
+#: src/ui/preferences.rs:188 src/ui/preferences.rs:194
+#: src/ui/stream_info_dialog.rs:15 src/ui/stream_info_dialog.rs:36
+#: src/ui/stream_info_dialog.rs:83 src/ui/stream_info_dialog.rs:84
+msgid "Unknown"
+msgstr ""
+
+#: src/ui/library_stats_dialog.rs:24 resources/ui/window.ui:325
+msgid "Songs"
+msgstr ""
+
+#: src/ui/library_stats_dialog.rs:26 resources/ui/window.ui:289
+msgid "Albums"
+msgstr ""
+
+#: src/ui/library_stats_dialog.rs:30
+msgid "Artsts"
+msgstr ""
+
+#: src/ui/library_stats_dialog.rs:33 resources/ui/preferences.ui:96
+#: resources/ui/window.ui:313
+msgid "Playlists"
+msgstr ""
+
+#: src/ui/library_stats_dialog.rs:34
+msgid "Runtime"
+msgstr ""
+
+#: src/ui/library_stats_dialog.rs:35
+msgid "Total Play Count"
+msgstr ""
+
+#: src/ui/library_stats_dialog.rs:36
+msgid "Library Created"
+msgstr ""
+
+#: src/ui/library_stats_dialog.rs:40 resources/ui/window.ui:437
+msgid "Library Statistics"
+msgstr ""
+
 #: src/ui/music_context_menu.rs:33 src/ui/music_context_menu.rs:133
 msgid "Add to Playlist"
 msgstr ""
@@ -177,7 +233,7 @@ msgstr ""
 msgid "Go to Artist"
 msgstr ""
 
-#: src/ui/music_context_menu.rs:184 src/ui/stream_info_dialog.rs:130
+#: src/ui/music_context_menu.rs:184 src/ui/stream_info_dialog.rs:92
 msgid "Song Info"
 msgstr ""
 
@@ -340,14 +396,6 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
-#: src/ui/preferences.rs:134 src/ui/preferences.rs:140
-#: src/ui/preferences.rs:188 src/ui/preferences.rs:194
-#: src/ui/stream_info_dialog.rs:11 src/ui/stream_info_dialog.rs:53
-#: src/ui/stream_info_dialog.rs:74 src/ui/stream_info_dialog.rs:121
-#: src/ui/stream_info_dialog.rs:122
-msgid "Unknown"
-msgstr ""
-
 #: src/ui/preferences.rs:146
 msgid "Clear downloaded music?"
 msgstr ""
@@ -412,111 +460,103 @@ msgstr ""
 msgid "Quick connect code copied to clipboard"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:9
-msgid "Yes"
-msgstr ""
-
-#: src/ui/stream_info_dialog.rs:10
-msgid "No"
-msgstr ""
-
-#: src/ui/stream_info_dialog.rs:50
+#: src/ui/stream_info_dialog.rs:12
 msgid "Backend"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:53
+#: src/ui/stream_info_dialog.rs:15
 msgid "Codec"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:55
+#: src/ui/stream_info_dialog.rs:17
 msgid "Container"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:56 src/ui/stream_info_dialog.rs:78
+#: src/ui/stream_info_dialog.rs:18 src/ui/stream_info_dialog.rs:40
 msgid "None"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:59
+#: src/ui/stream_info_dialog.rs:21
 msgid "Sample Rate"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:62
+#: src/ui/stream_info_dialog.rs:24
 msgid "Channels"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:65
+#: src/ui/stream_info_dialog.rs:27
 msgid "Bit Rate"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:68
+#: src/ui/stream_info_dialog.rs:30
 msgid "Encoder"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:73
+#: src/ui/stream_info_dialog.rs:35
 msgid "Original Codec"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:77
+#: src/ui/stream_info_dialog.rs:39
 msgid "Original Container"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:81
+#: src/ui/stream_info_dialog.rs:43
 msgid "Original Sample Rate"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:85
+#: src/ui/stream_info_dialog.rs:47
 msgid "Original Channels"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:89
+#: src/ui/stream_info_dialog.rs:51
 msgid "Supports Direct Play"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:93
+#: src/ui/stream_info_dialog.rs:55
 msgid "Supports Direct Stream"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:97
+#: src/ui/stream_info_dialog.rs:59
 msgid "Supports Transcoding"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:103
+#: src/ui/stream_info_dialog.rs:65
 msgid "Original Bit Rate"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:109
+#: src/ui/stream_info_dialog.rs:71
 msgid "File Size"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:121
+#: src/ui/stream_info_dialog.rs:83
 msgid "Id"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:122
+#: src/ui/stream_info_dialog.rs:84
 msgid "Path"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:123
+#: src/ui/stream_info_dialog.rs:85
 msgid "Approximate Play Count"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:124
+#: src/ui/stream_info_dialog.rs:86
 msgid "Date Added"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:125
+#: src/ui/stream_info_dialog.rs:87
 msgid "Genres"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:148
+#: src/ui/stream_info_dialog.rs:110
 msgid "Song Properties"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:155
+#: src/ui/stream_info_dialog.rs:117
 msgid "Local Properties"
 msgstr ""
 
-#: src/ui/stream_info_dialog.rs:162
+#: src/ui/stream_info_dialog.rs:124
 msgid "Remote Properties"
 msgstr ""
 
@@ -528,25 +568,25 @@ msgstr ""
 msgid "Select"
 msgstr ""
 
-#: src/ui/window.rs:223
+#: src/ui/window.rs:230
 msgid "Failed to fetch libraries"
 msgstr ""
 
-#: src/ui/window.rs:233
+#: src/ui/window.rs:240
 msgid "Logged out"
 msgstr ""
 
-#: src/ui/window.rs:361
+#: src/ui/window.rs:368
 msgid "all genres"
 msgstr ""
 
-#: src/ui/window.rs:836
+#: src/ui/window.rs:854
 msgid "1 item added to library"
 msgid_plural "{} items added to library"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui/window.rs:857
+#: src/ui/window.rs:875
 msgid ""
 "Library rescan requested. Wait a few seconds and then use the \"Refresh "
 "Library\" option."
@@ -683,10 +723,6 @@ msgstr ""
 
 #: resources/ui/preferences.ui:77
 msgid "A value of 0 means no limit."
-msgstr ""
-
-#: resources/ui/preferences.ui:96 resources/ui/window.ui:313
-msgid "Playlists"
 msgstr ""
 
 #: resources/ui/preferences.ui:99
@@ -848,7 +884,7 @@ msgstr ""
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: resources/ui/shortcuts_dialog.ui:47 resources/ui/window.ui:441
+#: resources/ui/shortcuts_dialog.ui:47 resources/ui/window.ui:445
 msgid "Quit"
 msgstr ""
 
@@ -964,16 +1000,8 @@ msgstr ""
 msgid "Descending"
 msgstr ""
 
-#: resources/ui/window.ui:289
-msgid "Albums"
-msgstr ""
-
 #: resources/ui/window.ui:301
 msgid "Artists"
-msgstr ""
-
-#: resources/ui/window.ui:325
-msgid "Songs"
 msgstr ""
 
 #: resources/ui/window.ui:370
@@ -1000,7 +1028,7 @@ msgstr ""
 msgid "About Gelly"
 msgstr ""
 
-#: resources/ui/window.ui:437
+#: resources/ui/window.ui:441
 msgid "Logout"
 msgstr ""
 
