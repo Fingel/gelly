@@ -275,6 +275,20 @@ impl AudioModel {
     }
 
     pub fn clear_queue(&self) {
+        if self.playing()
+            && let Some(song) = self.current_song()
+        {
+            let queue = &self.imp().queue;
+            queue.splice(0, queue.n_items(), &[song]);
+            self.set_queue_index(0);
+            self.prefetch_next_uri();
+            self.report_navigation_changed(false, false, true);
+        } else {
+            self.clear_entire_queue();
+        }
+    }
+
+    fn clear_entire_queue(&self) {
         self.imp().queue.remove_all();
         self.set_queue_index(-1);
         self.report_navigation_changed(false, false, false);
@@ -477,7 +491,7 @@ impl AudioModel {
         self.stop();
         self.clear_prefetched_next_uri();
         self.imp().uri.replace(None);
-        self.clear_queue();
+        self.clear_entire_queue();
         self.set_loading(false);
         self.emit_by_name::<()>("queue-finished", &[]);
     }
