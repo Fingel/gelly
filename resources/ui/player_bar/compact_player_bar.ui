@@ -128,7 +128,6 @@
                     <property name="height-request">36</property>
                     <property name="tooltip-text" translatable="yes">Favorite</property>
                     <property name="child">
-                        <property name="upper">1</property>
                       <object class="GtkImage">
                         <property name="icon-name">non-starred-symbolic</property>
                         <property name="icon-size">1</property>
