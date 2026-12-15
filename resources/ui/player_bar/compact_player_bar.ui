@@ -30,7 +30,7 @@
             <property name="spacing">6</property>
             <property name="margin-start">3</property>
             <property name="margin-end">3</property>
-            <property name="margin-top">3</property>
+            <property name="margin-top">9</property>
             <property name="margin-bottom">3</property>
             <!-- Album art + song info -->
             <child>
@@ -55,6 +55,15 @@
                         <property name="halign">start</property>
                         <style>
                           <class name="heading"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="artist_album_label">
+                        <property name="ellipsize">end</property>
+                        <property name="halign">start</property>
+                        <style>
+                          <class name="dimmed"/>
                         </style>
                       </object>
                     </child>
@@ -119,6 +128,7 @@
                     <property name="height-request">36</property>
                     <property name="tooltip-text" translatable="yes">Favorite</property>
                     <property name="child">
+                        <property name="upper">1</property>
                       <object class="GtkImage">
                         <property name="icon-name">non-starred-symbolic</property>
                         <property name="icon-size">1</property>
@@ -160,20 +170,11 @@
                     </style>
                   </object>
                 </child>
-              </object>
-            </child>
-            <!-- TODO Hidden widgets for PlayerImp - maybe remove these -->
-            <child>
-              <object class="GtkBox">
-                <property name="visible">false</property>
-                <child>
-                  <object class="GtkLabel" id="artist_label"/>
-                </child>
-                <child>
-                  <object class="GtkLabel" id="album_label"/>
-                </child>
                 <child>
                   <object class="GtkScaleButton" id="volume_control">
+                    <property name="orientation">horizontal</property>
+                    <property name="valign">center</property>
+                    <property name="tooltip-text" translatable="yes">Volume</property>
                     <property name="adjustment">
                       <object class="GtkAdjustment">
                         <property name="lower">0</property>
@@ -185,6 +186,12 @@
                     </property>
                   </object>
                 </child>
+              </object>
+            </child>
+            <!-- TODO Hidden widgets for PlayerImp - maybe remove these -->
+            <child>
+              <object class="GtkBox">
+                <property name="visible">false</property>
                 <child>
                   <object class="GellyPlaybackModeMenu" id="playback_mode_menu"/>
                 </child>

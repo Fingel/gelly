@@ -118,9 +118,7 @@ mod imp {
         #[template_child]
         pub title_label: TemplateChild<gtk::Label>,
         #[template_child]
-        pub artist_label: TemplateChild<gtk::Label>,
-        #[template_child]
-        pub album_label: TemplateChild<gtk::Label>,
+        pub artist_album_label: TemplateChild<gtk::Label>,
         #[template_child]
         pub play_pause_button: TemplateChild<gtk::Button>,
         #[template_child]
@@ -238,11 +236,11 @@ mod imp {
         fn title_label(&self) -> &gtk::Label {
             &self.title_label
         }
-        fn artist_label(&self) -> &gtk::Label {
-            &self.artist_label
+        fn artist_label(&self) -> Option<&gtk::Label> {
+            Some(&self.artist_album_label)
         }
-        fn album_label(&self) -> &gtk::Label {
-            &self.album_label
+        fn album_label(&self) -> Option<&gtk::Label> {
+            None
         }
         fn album_art(&self) -> &AlbumArt {
             &self.album_art

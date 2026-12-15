@@ -242,11 +242,11 @@ mod imp {
         fn title_label(&self) -> &gtk::Label {
             &self.title_label
         }
-        fn artist_label(&self) -> &gtk::Label {
-            &self.artist_label
+        fn artist_label(&self) -> Option<&gtk::Label> {
+            Some(&self.artist_label)
         }
-        fn album_label(&self) -> &gtk::Label {
-            &self.album_label
+        fn album_label(&self) -> Option<&gtk::Label> {
+            Some(&self.album_label)
         }
         fn album_art(&self) -> &AlbumArt {
             &self.album_art
