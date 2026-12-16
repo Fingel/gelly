@@ -59,12 +59,39 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkLabel" id="artist_album_label">
-                        <property name="ellipsize">end</property>
+                      <object class="GtkCenterBox">
+                        <property name="orientation">horizontal</property>
                         <property name="halign">start</property>
-                        <style>
-                          <class name="dimmed"/>
-                        </style>
+                        <property name="shrink-center-last">false</property>
+                        <property name="start-widget">
+                          <object class="GtkBox">
+                            <child>
+                              <object class="GtkLabel" id="artist_label">
+                                <property name="ellipsize">end</property>
+                                <style>
+                                  <class name="dimmed"/>
+                                </style>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="separator_label">
+                                <property name="label"> - </property>
+                                <property name="ellipsize">end</property>
+                                <style>
+                                  <class name="dimmed"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                        <property name="center-widget">
+                          <object class="GtkLabel" id="album_label">
+                            <property name="ellipsize">end</property>
+                            <style>
+                              <class name="dimmed"/>
+                            </style>
+                          </object>
+                        </property>
                       </object>
                     </child>
                     <child>

@@ -51,8 +51,8 @@ where
     fn duration_label(&self) -> &gtk::Label;
     fn lyrics_button(&self) -> &gtk::Button;
     fn title_label(&self) -> &gtk::Label;
-    fn artist_label(&self) -> Option<&gtk::Label>;
-    fn album_label(&self) -> Option<&gtk::Label>;
+    fn artist_label(&self) -> &gtk::Label;
+    fn album_label(&self) -> &gtk::Label;
     fn album_art(&self) -> &AlbumArt;
     fn favorite_button(&self) -> &gtk::ToggleButton;
     fn action_menu(&self) -> &gtk::MenuButton;
@@ -95,28 +95,8 @@ where
             artists.join(", ")
         };
         self.title_label().set_text(&title);
-        match (self.artist_label(), self.album_label()) {
-            // Bars with separate labels have artist and album on their own lines.
-            (Some(artist), Some(album_widget)) => {
-                artist.set_text(&artist_str);
-                album_widget.set_text(&album);
-            }
-            // Bars with only one label have a single "Artist - Album" line.
-            (Some(label), None) | (None, Some(label)) => {
-                let mut subtitle = String::new();
-                if !artist_str.is_empty() {
-                    subtitle.push_str(&artist_str);
-                }
-                if !album.is_empty() {
-                    if !subtitle.is_empty() {
-                        subtitle.push_str(" - ");
-                    }
-                    subtitle.push_str(&album);
-                }
-                label.set_text(&subtitle);
-            }
-            (None, None) => {}
-        }
+        self.artist_label().set_text(&artist_str);
+        self.album_label().set_text(&album);
         if let Some(song) = audio_model.current_song() {
             self.toggle_lyrics(song.has_lyrics());
             self.load_album_art(&song.album_id(), &song.id());
