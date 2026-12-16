@@ -30,7 +30,7 @@
             <property name="spacing">6</property>
             <property name="margin-start">3</property>
             <property name="margin-end">3</property>
-            <property name="margin-top">3</property>
+            <property name="margin-top">6</property>
             <property name="margin-bottom">3</property>
             <!-- Album art + song info -->
             <child>
@@ -40,7 +40,7 @@
                 <property name="hexpand">true</property>
                 <child>
                   <object class="GellyAlbumArt" id="album_art">
-                    <property name="size">42</property>
+                    <property name="size">50</property>
                   </object>
                 </child>
                 <child>
@@ -56,6 +56,42 @@
                         <style>
                           <class name="heading"/>
                         </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkCenterBox">
+                        <property name="orientation">horizontal</property>
+                        <property name="halign">start</property>
+                        <property name="shrink-center-last">false</property>
+                        <property name="start-widget">
+                          <object class="GtkBox">
+                            <child>
+                              <object class="GtkLabel" id="artist_label">
+                                <property name="ellipsize">end</property>
+                                <style>
+                                  <class name="dimmed"/>
+                                </style>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="separator_label">
+                                <property name="label"> - </property>
+                                <property name="ellipsize">end</property>
+                                <style>
+                                  <class name="dimmed"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                        <property name="center-widget">
+                          <object class="GtkLabel" id="album_label">
+                            <property name="ellipsize">end</property>
+                            <style>
+                              <class name="dimmed"/>
+                            </style>
+                          </object>
+                        </property>
                       </object>
                     </child>
                     <child>
@@ -105,15 +141,6 @@
                 <property name="valign">center</property>
                 <property name="spacing">3</property>
                 <child>
-                  <object class="GtkButton" id="lyrics_button">
-                    <property name="icon-name">subtitles-symbolic</property>
-                    <property name="tooltip-text" translatable="yes">Lyrics</property>
-                    <style>
-                      <class name="flat"/>
-                    </style>
-                  </object>
-                </child>
-                <child>
                   <object class="GtkToggleButton" id="favorite_button">
                     <property name="width-request">36</property>
                     <property name="height-request">36</property>
@@ -128,6 +155,21 @@
                       <class name="flat"/>
                       <class name="star-button"/>
                     </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkScaleButton" id="volume_control">
+                    <property name="orientation">horizontal</property>
+                    <property name="tooltip-text" translatable="yes">Volume</property>
+                    <property name="adjustment">
+                      <object class="GtkAdjustment">
+                        <property name="lower">0</property>
+                        <property name="upper">1</property>
+                        <property name="step-increment">0.05</property>
+                        <property name="page-increment">0.1</property>
+                        <property name="value">1.0</property>
+                      </object>
+                    </property>
                   </object>
                 </child>
                 <child>
@@ -167,30 +209,20 @@
               <object class="GtkBox">
                 <property name="visible">false</property>
                 <child>
-                  <object class="GtkLabel" id="artist_label"/>
-                </child>
-                <child>
-                  <object class="GtkLabel" id="album_label"/>
-                </child>
-                <child>
-                  <object class="GtkScaleButton" id="volume_control">
-                    <property name="adjustment">
-                      <object class="GtkAdjustment">
-                        <property name="lower">0</property>
-                        <property name="upper">1</property>
-                        <property name="step-increment">0.05</property>
-                        <property name="page-increment">0.1</property>
-                        <property name="value">1.0</property>
-                      </object>
-                    </property>
-                  </object>
-                </child>
-                <child>
                   <object class="GellyPlaybackModeMenu" id="playback_mode_menu"/>
                 </child>
                 <child>
                   <object class="GtkMenuButton" id="action_menu">
                     <property name="icon-name">view-more-symbolic</property>
+                    <style>
+                      <class name="flat"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="lyrics_button">
+                    <property name="icon-name">subtitles-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Lyrics</property>
                     <style>
                       <class name="flat"/>
                     </style>
