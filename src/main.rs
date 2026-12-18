@@ -48,7 +48,7 @@ fn main() -> glib::ExitCode {
     app.set_accels_for_action("win.show-playlist-list", &["<Ctrl>3"]);
     app.set_accels_for_action("win.show-song-list", &["<Ctrl>4"]);
     app.set_accels_for_action("window.close", &["<Ctrl>q"]);
-    app.set_accels_for_action("app.play-pause", &["<Ctrl>p"]);
+    app.set_accels_for_action("app.play-pause", &["<Ctrl>p", "space"]);
     app.set_accels_for_action("app.previous", &["<Ctrl>b"]);
     app.set_accels_for_action("app.next", &["<Ctrl>n"]);
     app.set_accels_for_action("app.seek-backward", &["<Ctrl>Left"]);
