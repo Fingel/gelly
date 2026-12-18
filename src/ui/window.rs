@@ -735,6 +735,9 @@ mod imp {
                     #[weak(rename_to=window)]
                     self,
                     move |_, _, _| {
+                        window
+                            .main_navigation
+                            .pop_to_page(&window.main_window.get());
                         window.stack.set_visible_child(&window.album_list.get());
                     }
                 ))
@@ -745,6 +748,9 @@ mod imp {
                     #[weak(rename_to=window)]
                     self,
                     move |_, _, _| {
+                        window
+                            .main_navigation
+                            .pop_to_page(&window.main_window.get());
                         window.stack.set_visible_child(&window.artist_list.get());
                     }
                 ))
@@ -755,6 +761,9 @@ mod imp {
                     #[weak(rename_to=window)]
                     self,
                     move |_, _, _| {
+                        window
+                            .main_navigation
+                            .pop_to_page(&window.main_window.get());
                         window.stack.set_visible_child(&window.playlist_list.get());
                     }
                 ))
@@ -765,6 +774,9 @@ mod imp {
                     #[weak(rename_to=window)]
                     self,
                     move |_, _, _| {
+                        window
+                            .main_navigation
+                            .pop_to_page(&window.main_window.get());
                         window.stack.set_visible_child(&window.song_list.get());
                     }
                 ))
