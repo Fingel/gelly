@@ -71,6 +71,24 @@
     <color type="primary" scheme_preference="dark">#325a4a</color>
   </branding>
   <releases>
+    <release version="2.3.0" date="2026-12-30">
+      <description>
+        <ul>
+          <li>
+            Added album and artist to the compact mode player bar. Thank you
+            @sboyden for the UI improvement.
+          </li>
+          <li>
+            Re-enable http/2 support after upstream libsoup fix.
+          </li>
+          <li>
+            Space added as an additional keyboard shortcut for play/pause.
+            The navigation keyboard shortcuts should now also work properly
+            from any view in Gelly.
+          </li>
+        </ul>
+      </description>
+    </release>
     <release version="2.2.0" date="2026-12-06">
       <description>
         <ul>
