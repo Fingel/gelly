@@ -35,6 +35,6 @@ modules:
     sources:
       - type: git
         url: https://github.com/Fingel/gelly.git
-        tag: v2.2.0
-        commit: 24a1a83cdaed42f44d79fd3b7e2f6f384c06657c
+        tag: v2.3.0
+        commit: bc0855829a62b67ceebd6f0b3f44c5c246dd3479
       - cargo-sources.json
